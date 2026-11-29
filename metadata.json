@@ -1,0 +1,6 @@
+{
+  "name": "The Clever Fox & The Wolf — Animated Fable",
+  "description": "A warm, hand-crafted animated storybook fable about a clever fox and a boastful wolf in a lush sunlit forest.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
