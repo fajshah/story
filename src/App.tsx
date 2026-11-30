@@ -355,27 +355,24 @@ export default function App() {
               </button>
             </div>
 
-            <div className="relative aspect-[4/3] bg-[#edf2e8]">
+            <div className="relative aspect-[3/2] bg-[#edf2e8]">
               <img
                 src={lightboxPanel.imageSrc}
                 alt={lightboxPanel.alt}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-contain"
               />
-              {showBubbles && lightboxPanel.speechBubble && (
-                <div className="absolute top-4 left-4 max-w-[65%] rounded-xl bg-[#fffdf7]/95 border border-[#2c432f]/25 px-4 py-2.5 shadow-sm">
-                  <p className="text-xs font-semibold text-[#23542e]">
-                    {lightboxPanel.speechBubble.speaker}
-                  </p>
-                  <p className="mt-0.5 text-sm font-medium text-[#1b271c]">
-                    “{lightboxPanel.speechBubble.text}”
-                  </p>
-                </div>
-              )}
             </div>
 
             <div className="px-5 py-4 flex items-center justify-between gap-4 bg-white border-t border-[#e4eadf]">
-              <p className="text-sm text-[#222d23] leading-relaxed">{lightboxPanel.caption}</p>
+              <div className="space-y-1">
+                {showBubbles && lightboxPanel.speechBubble && (
+                  <p className="text-xs font-semibold text-[#23542e]">
+                    {lightboxPanel.speechBubble.speaker}: “{lightboxPanel.speechBubble.text}”
+                  </p>
+                )}
+                <p className="text-sm text-[#222d23] leading-relaxed">{lightboxPanel.caption}</p>
+              </div>
               <div className="flex items-center gap-2 shrink-0">
                 <button
                   type="button"

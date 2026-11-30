@@ -134,7 +134,7 @@ function drawPanel(
 
 export async function exportSixPanelStorybookPng(showBubbles: boolean): Promise<void> {
   const pageW = 1920;
-  const pageH = 1520;
+  const pageH = 1580;
   const canvas = document.createElement('canvas');
   canvas.width = pageW;
   canvas.height = pageH;
@@ -173,19 +173,19 @@ export async function exportSixPanelStorybookPng(showBubbles: boolean): Promise<
   const gapY = 38;
   const startY = 186;
 
-  // Row 1: Panels 1-3 (3 across)
+  // Row 1: Panels 1-3 (3 across, exact 3:2 aspect)
   const row1W = (pageW - marginX * 2 - gapX * 2) / 3;
-  const row1ImgH = Math.round(row1W * 0.72);
+  const row1ImgH = Math.round(row1W * (2 / 3));
   const row1H = row1ImgH + 132;
   for (let i = 0; i < 3; i++) {
     const x = marginX + i * (row1W + gapX);
     drawPanel(ctx, STORY_PANELS[i], loaded[i], x, startY, row1W, row1H, row1ImgH, showBubbles);
   }
 
-  // Row 2: Panels 4-5 (2 balanced wider panels)
+  // Row 2: Panels 4-5 (2 balanced wider panels, exact 3:2 aspect)
   const row2Y = startY + row1H + gapY;
   const row2W = (pageW - marginX * 2 - gapX) / 2;
-  const row2ImgH = Math.round(row2W * 0.56);
+  const row2ImgH = Math.round(row2W * (2 / 3));
   const row2H = row2ImgH + 132;
   for (let i = 3; i < STORY_PANELS.length; i++) {
     const col = i - 3;
